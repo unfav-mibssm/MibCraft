@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist — MibCraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
+</head>
+<body>
+<div class="page" id="pageRoot">
+
+  <header class="topbar">
+    <a class="topbar__back" href="my-checklists.html" aria-label="Back to my checklists">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <span class="topbar__title" id="checklistTitle">Loading…</span>
+    <button class="topbar__action" id="editToggleBtn" aria-label="Edit checklist">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
+  </header>
+
+  <main class="container" style="padding-top:22px;">
+
+    <!-- VIEW MODE -->
+    <div id="viewMode">
+      <div class="card" style="margin-bottom:20px;">
+        <div class="progress-header">
+          <span class="progress-pct" id="progressPct">0%</span>
+          <span class="progress-label" id="progressLabel">0 of 0 completed</span>
+        </div>
+        <div class="segbar" id="mainSegbar"></div>
+      </div>
+
+      <section id="materialsList" class="stack"></section>
+
+      <div id="emptyChecklist" class="empty-state craft-grid-bg" style="display:none;">
+        <div class="empty-state__title">This checklist is empty</div>
+        <p class="empty-state__desc">Edit this checklist to add some materials.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px;">
+        <button class="btn btn--secondary" id="copyBtn">Copy Materials</button>
+        <button class="btn btn--secondary" id="resetBtn">Reset Progress</button>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn--ghost" id="editBtn">Edit Checklist</button>
+        <button class="btn btn--danger" id="deleteBtn">Delete Checklist</button>
+      </div>
+    </div>
+
+    <!-- EDIT MODE -->
+    <div id="editMode" style="display:none;">
+      <div class="field">
+        <label class="field__label" for="editName">Checklist name</label>
+        <input class="input" type="text" id="editName" maxlength="60">
+      </div>
+
+      <div class="field" style="margin-bottom:8px;">
+        <label class="field__label" for="editSearch">Add materials</label>
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input class="input" type="text" id="editSearch" placeholder="Search Minecraft items..." autocomplete="off">
+          <div class="autocomplete" id="editAutocompletePanel" hidden></div>
+        </div>
+      </div>
+
+      <section id="editItemsList" class="stack" style="margin-top:18px;"></section>
+    </div>
+
+  </main>
+
+  <div class="bottom-bar" id="editBottomBar" style="display:none;">
+    <div class="container">
+      <button class="btn btn--ghost" id="cancelEditBtn" style="flex:1;">Cancel</button>
+      <button class="btn btn--primary" id="saveEditBtn" style="flex:2;">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/items-data.js"></script>
+<script src="js/search.js"></script>
+<script src="js/checklist.js"></script>
+</body>
+</html>
